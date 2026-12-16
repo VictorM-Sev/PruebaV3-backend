@@ -1,0 +1,16 @@
+{
+  "name": "@sigce/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "types": "src/index.ts",
+  "main": "src/index.ts",
+  "files": [
+    "openapi.yaml",
+    "src"
+  ],
+  "scripts": {
+    "build": "echo \"contracts: nada que compilar\" && exit 0",
+    "lint": "echo \"contracts: sin lint\" && exit 0",
+    "test": "node --test test/inventario.test.mjs"
+  }
+}

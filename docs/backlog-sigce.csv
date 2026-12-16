@@ -1,0 +1,68 @@
+ID,Area,Ticket,Responsable,Semana,Fechas,Inicio,Fin,Horas,Revisor,Depende de,Criterio de aceptacion,Estado
+API-01,API,openapi.yaml v0.1 (endpoints S1-S4),Garving,S1,24-27 nov,2026-11-24,2026-11-24,4,Samuel,DB-01,Publicado y validado; frontend puede integrarse,Terminado
+ARQ-01,Arquitectura,ADR de stack y arquitectura,Garving,S1,24-27 nov,2026-11-24,2026-11-24,3,Equipo,-,Aprobado por el lider; una pagina con decision y alternativas descartadas,Terminado
+DAT-01,Datos,Decision de datos: export Firebase o plantillas del CAP,Garving,S1,24-27 nov,2026-11-24,2026-11-24,2,Lider,-,Acta con fecha limite 27 nov y responsable,Terminado
+DB-01,Datos,Esquema Prisma v1 con 14 modelos,Garving,S1,24-27 nov,2026-11-24,2026-11-24,14,Yaniel,ARQ-01,Migra en limpio; folio y codigo de verificacion unicos,Terminado
+DB-02,Datos,Mapeo campo por campo coleccion a tabla,Garving,S3,7-11 dic,2026-12-09,2026-12-11,12,Garving,DB-01,Sin campos huerfanos; revisado por Garving,Terminado
+DOC-01,Gestion,Unificar organigrama deck/informe,Garving,S1,24-27 nov,2026-11-24,2026-11-25,1,Lider,-,Una sola tabla de equipos en ambos documentos,Terminado
+LEC-01,Formacion,"Lectura de dominio, estados y auth actuales",Samuel,S1,24-27 nov,2026-11-24,2026-11-24,4,-,-,Resumen de una pagina entregado al lider,Terminado
+LEC-02,Formacion,"Lectura de auth, sesion y RBAC actuales",Garving,S1,24-27 nov,2026-11-24,2026-11-24,4,-,-,Propuesta de modelo de sesion en una pagina,Terminado
+LEC-03,Formacion,"Lectura de PDF, QR, correo y storage actuales",Jordy,S1,24-27 nov,2026-11-24,2026-11-24,4,-,-,Propuesta de reemplazo en una pagina,Terminado
+CER-01,Certificados,CRUD de solicitudes y certificados,Garving,S3,7-11 dic,2026-12-07,2026-12-10,24,Garving,DB-03,"Mismos casos de uso portados, con pruebas",Terminado
+DB-03,Datos,Migraciones de catalogos institucionales,Garving,S2,30 nov-4 dic,2026-11-30,2026-11-30,16,Garving,DB-01,Migra en base limpia y en base existente,Terminado
+DB-04,Datos,"Indices y restricciones (folio, verificacion, estados)",Garving,S2,30 nov-4 dic,2026-11-30,2026-11-30,4,Garving,DB-03,Listado y portal bajo 100 ms con datos de prueba,Terminado
+FE-01,Frontend,Inventario de llamadas a la API y contrato de tipos,Oliver,S2,30 nov-4 dic,2026-11-30,2026-11-30,12,Garving,-,Todas las llamadas del frontend mapeadas contra openapi.yaml,Terminado
+STO-01,Documentos,Almacenamiento S3 (SeaweedFS) con URLs firmadas,Jordy,S2,30 nov-4 dic,2026-11-30,2026-11-30,16,Garving,INF-01,Subida y descarga; nada en disco local,Terminado
+SUP-01,Gestion,Supervision y revision de PRs del equipo,Garving,S2,30 nov-4 dic,2026-12-02,2026-12-04,15,Lider,-,Revision de cada PR en menos de 24 h; sin PR abiertos al viernes,Terminado
+AUTH-01,Acceso,"Login, refresh y logout (Argon2id, cookie httpOnly)",Garving,S3,7-11 dic,2026-12-07,2026-12-07,18,Garving,NEST-01,Ningun token en localStorage,Terminado
+AUTH-02,Acceso,Alta de usuarios reales del CAP con su rol,Yaniel,S3,7-11 dic,2026-12-09,2026-12-10,6,Samuel,DB-03,Cada persona de la lista tiene cuenta y rol; acta con el conteo,Pendiente
+AUTH-03,Acceso,Guards RBAC por endpoint (permissions.ts),Jordy,S3,7-11 dic,2026-12-10,2026-12-11,10,Garving,AUTH-01,Endpoint sin rol devuelve 403 con codigo estable,Terminado
+AUTH-04,Acceso,Rate limiting y bloqueo por intentos,Samuel,S3,7-11 dic,2026-12-09,2026-12-09,3,Yaniel,AUTH-01,Diez intentos fallidos bloquean temporalmente,Terminado
+CER-02,Certificados,Maquina de estados validada por rol,Samuel,S3,7-11 dic,2026-12-07,2026-12-09,17,Garving,CER-01,Transicion invalida devuelve 409 con codigo estable,Terminado
+CER-03,Certificados,Auditoria transaccional de cambios de estado,Samuel,S3,7-11 dic,2026-12-10,2026-12-11,10,Yaniel,CER-02,"Si falla la auditoria, no cambia el estado",Terminado
+DB-06,Datos,Tabla Media y campos nuevos del esquema,Garving,S3,7-11 dic,2026-12-07,2026-12-11,8,Garving,DB-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+FE-02,Frontend,Cliente HTTP tipado sobre el contrato,Oliver,S3,7-11 dic,2026-12-07,2026-12-09,12,Garving,-,Ningun fetch sin tipo; errores con el formato unico,Terminado
+QA-01,Calidad,CI en GitHub Actions + primeras pruebas,Garving,S3,7-11 dic,2026-12-07,2026-12-08,6,Samuel,-,Pipeline verde en cada PR,Terminado
+QR-01,Documentos,Verificacion publica con token opaco,Jordy,S3,7-11 dic,2026-12-07,2026-12-09,12,Garving,STO-01,QR abre verificacion correcta sin exponer PII,Terminado
+AUD-01,Acceso,Auditoria de accesos y cambios de permisos,Oliver,S4,14-18 dic,2026-12-14,2026-12-14,10,Garving,AUTH-03,"Actor, IP y request-id en cada accion sensible",Terminado
+AUTH-05,Acceso,Cambio de contraseña del usuario en sesión,Samuel,S4,14-18 dic,2026-12-14,2026-12-18,6,Garving,AUTH-01,Cumple lo descrito en el ticket y pasa la prueba automática,Pendiente
+CER-04,Certificados,Contrato unico manual/masivo (hallazgo P0),Samuel,S4,14-18 dic,2026-12-14,2026-12-14,8,Garving,CER-02,Certificado manual incompleto es rechazado,Pendiente
+DAT-02,Datos,Transformadores students/certificates (parte 1),Garving,S4,14-18 dic,2026-12-14,2026-12-14,15,Garving,DB-02,Sin perdida de campos ni de folios historicos,Terminado
+FE-03,Frontend,Pruebas E2E del flujo del certificado con Playwright,Oliver,S4,14-18 dic,2026-12-14,2026-12-14,12,Samuel,-,Los 5 flujos pasan en staging,Pendiente
+IMP-01,Integracion,Importacion masiva contra la API nueva,Samuel,S4,14-18 dic,2026-12-14,2026-12-14,16,Garving,CER-04,Archivo del CAP importado con reporte de rechazos,Pendiente
+PDF-01,Documentos,PDF en servidor + hash SHA-256,Jordy,S4,14-18 dic,2026-12-14,2026-12-14,16,Garving,QR-01,Dos generaciones producen el mismo hash,Pendiente
+BKP-01,Operacion,Respaldos automaticos y runbook,Oliver,S5,21-24 dic,2026-12-21,2026-12-21,6,Jordy,DB-03,Respaldo diario y restauracion documentada,Terminado
+DAT-02b,Datos,Transformadores students/certificates (parte 2),Garving,S5,21-24 dic,2026-12-21,2026-12-21,8,Garving,DAT-02,Informe de conciliacion con conteos,Terminado
+FE-04,Frontend,Ajustes de integracion y accesibilidad por endpoint nuevo,Oliver,S5,21-24 dic,2026-12-21,2026-12-21,10,Garving,-,"Cargando, vacio y error en cada pantalla tocada",Pendiente
+FIX-01,Calidad,Correccion de hallazgos criticos y altos,Samuel,S5,21-24 dic,2026-12-21,2026-12-21,18,Garving,SEC-01,Cero hallazgos criticos abiertos,Pendiente
+SEC-01,Seguridad,Revision OWASP de la API,Garving,S5,21-24 dic,2026-12-21,2026-12-21,10,Equipo,CER-03,Informe con hallazgos priorizados,Pendiente
+SEC-02,Seguridad,Revision de datos personales (Ley 172-13),Garving,S5,21-24 dic,2026-12-21,2026-12-21,3,Lider,SEC-01,Verificacion publica sin PII,Pendiente
+TPL-01,API,"Plantillas: CRUD, estado y duplicado",Jordy,S5,21-24 dic,2026-12-21,2026-12-24,18,Garving,API-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+BKP-02,Operacion,Prueba de restauracion verificada,Yaniel,S6,28-31 dic,2026-12-28,2026-12-28,4,Garving,BKP-01,Restauracion en entorno limpio,Terminado
+FE-05,Frontend,Conectar usuarios y roles a la API,Oliver,S6,28-31 dic,2026-12-28,2026-12-31,10,Garving,USR-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+FIX-02,Calidad,Correccion de hallazgos de documentos,Jordy,S6,28-31 dic,2026-12-28,2026-12-28,6,Garving,SEC-01,Cero hallazgos criticos en su modulo,Pendiente
+INT-01,Integracion,Integracion final frontend y API en staging,Garving,S6,28-31 dic,2026-12-28,2026-12-28,12,Oliver,IMP-01,Flujo completo sin errores en staging,Pendiente
+MED-01,Documentos,"Medios: subir, listar y borrar en S3",Samuel,S6,28-31 dic,2026-12-28,2026-12-31,14,Garving,STO-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+SGN-01,API,Firmantes: CRUD y estado,Garving,S6,28-31 dic,2026-12-28,2026-12-31,14,Garving,API-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+SMK-01,Calidad,Smoke test end-to-end de los 5 flujos,Samuel,S6,28-31 dic,2026-12-28,2026-12-28,10,Garving,INT-01,Los 5 flujos pasan en staging,Pendiente
+TPL-02,API,Vista previa de plantilla con datos de ejemplo,Jordy,S6,28-31 dic,2026-12-28,2026-12-31,10,Garving,TPL-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+DAT-03,Datos,Carga definitiva y acta de conciliacion,Garving,S7,4-7 ene,2027-01-04,2027-01-04,10,Garving,DAT-02,Acta firmada por el CAP,Terminado
+DEP-01,Operacion,Despliegue a produccion (4-5 ene),Garving,S7,4-7 ene,2027-01-04,2027-01-04,8,Lider,INT-01,Sistema operativo con humo pasado,Pendiente
+DEP-02,Operacion,Plan de reversa ensayado,Garving,S7,4-7 ene,2027-01-04,2027-01-04,3,Lider,DEP-01,Vuelta atras probada en staging,Pendiente
+DOC-04,Gestion,Acta de entrega y presentacion final,Garving,S7,4-7 ene,2027-01-04,2027-01-04,3,Lider,DEP-01,Documento entregado,Pendiente
+FE-08,Frontend,Conectar reportes y cambio de contraseña,Oliver,S7,4-7 ene,2027-01-04,2027-01-07,8,Garving,RPT-01,Cumple lo descrito en el ticket y pasa la prueba automática,Pendiente
+RPT-01,API,Reportes: resumen y por programa,Jordy,S7,4-7 ene,2027-01-04,2027-01-07,12,Garving,CER-02,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+USR-01,API,Usuarios y roles: CRUD y catálogo,Samuel,S7,4-7 ene,2027-01-04,2027-01-07,18,Garving,AUTH-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+DOC-02,Documentacion,Manual tecnico: endpoints y modelo,Yaniel,S8,8-16 ene,2027-01-08,2027-01-15,4,Garving,API-01,Cubre endpoints y esquema vigente,Pendiente
+DOC-03,Documentacion,Manual de usuario y operacion actualizado,Jordy,S8,8-16 ene,2027-01-08,2027-01-15,8,Garving,DOC-02,Cubre los flujos finales,Pendiente
+EML-01,Documentos,Correo con cola y reintentos + email_log,Jordy,S8,8-16 ene,2027-01-08,2027-01-15,10,Garving,NEST-01,Reintento tras fallo y traza completa,Pendiente
+FE-06,Frontend,Conectar plantillas a la API,Oliver,S8,8-16 ene,2027-01-08,2027-01-15,12,Garving,TPL-01,Cumple lo descrito en el ticket y pasa la prueba automática,Pendiente
+FE-07,Frontend,Conectar firmantes y medios a la API,Oliver,S8,8-16 ene,2027-01-08,2027-01-15,10,Garving,MED-01,Cumple lo descrito en el ticket y pasa la prueba automática,Terminado
+PDF-02,Documentos,Snapshot de plantilla y storage key,Jordy,S8,8-16 ene,2027-01-08,2027-01-15,6,Garving,PDF-01,El PDF conserva el diseno con el que nacio,Pendiente
+SOP-01,Soporte,Soporte a integracion y correcciones finales,Samuel,S8,8-16 ene,2027-01-08,2027-01-15,8,Garving,INT-01,Apoyo medido por tickets cerrados,Pendiente
+AUTH-06,Acceso,Permisos y vistas del usuario en la sesion,Oliver,S3,7-11 dic,2026-12-07,2026-12-09,8,Garving,AUTH-03,Integrado en develop y con PR aprobado,Terminado
+USR-02,API,Roles y permisos guardados en la base,Oliver,S3,7-11 dic,2026-12-07,2026-12-10,10,Garving,AUTH-06,Integrado en develop y con PR aprobado,Terminado
+USR-03,API,"Catalogo de roles: crear, editar, desactivar y borrar",Oliver,S3,7-11 dic,2026-12-07,2026-12-11,12,Garving,AUTH-06,Integrado en develop y con PR aprobado,Terminado
+AUTH-07,Acceso,"Entrar con cedula y contrasena, manteniendo el correo",Samuel,S4,14-18 dic,2026-12-14,2026-12-16,10,Garving,AUTH-01,Entra con cedula (con o sin guiones) y con correo; cedula unica; bloqueo por intentos; sin filtrar datos,Pendiente
+FE-09,Frontend,Conectar la verificacion publica a la API,Oliver,S4,14-18 dic,2026-12-14,2026-12-15,4,Garving,FE-03,Token valido muestra el certificado; token falso dice no encontrado,Pendiente
+FE-10,Frontend,"Siete pantallas de maqueta, empezando por certificados",Oliver,S4,14-18 dic,2026-12-14,2026-12-18,20,Garving,FE-06,"/certificados lista, crea y emite contra la API; el resto deja de mostrar el cartel",Pendiente

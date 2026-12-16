@@ -1,0 +1,30 @@
+Buenas, equipo. Dos cosas: cómo dejar su entorno al día y una decisión sobre los permisos.
+
+PRIMERO, SINCRONICEN ANTES DE SEGUIR
+
+git checkout develop
+git pull origin develop
+pnpm install
+pnpm --filter @sigce/api prisma:generate
+pnpm verificar
+
+Si "pnpm verificar" no termina en verde, no abran PR. Ese comando levanta Docker, crea una base limpia, aplica las migraciones, carga datos de prueba, compila y corre las 117 pruebas. Tarda dos minutos y evita que nos enteremos de un fallo al integrar.
+
+Un detalle: si tienen la API corriendo en el puerto 4000, deténganla antes de verificar. El motor de Prisma queda bloqueado y la generación falla con un error de permisos que no dice nada útil.
+
+SEGUNDO, LOS PERMISOS
+
+Jordy y Oliver están construyendo lo mismo. Los dos reescribieron los mismos ocho archivos de permisos: permissions.guard, permissions.ts, require-permission.decorator, roles.guard, reports-access.guard, users-access.guard y roles.controller. La culpa es mía por repartirlo sin revisar quién estaba tocando qué.
+
+La decisión:
+
+Jordy sigue con AUTH-03, que es el que queda como dueño de los permisos por endpoint.
+Oliver rebasa su rama quitando la parte de permisos y se queda con los roles (USR-02 y USR-03): guardar los roles en la base y el catálogo para crearlos, editarlos y desactivarlos. Eso es trabajo distinto y lo necesitamos igual.
+
+Para que no vuelva a pasar: antes de tocar auth, permisos, roles o certificados, avisen en el grupo. Son las zonas donde ya hay trabajo de otros, y prefiero una pregunta de más que un día perdido.
+
+ESTADO
+
+330 de 623 horas. El flujo completo del certificado ya funciona de punta a punta: crear, enviar a revisión, verificar, firmar, emitir y publicar, con cada paso registrado en la base. Y la verificación pública por QR responde sin sesión, mostrando solo lo que debe mostrar.
+
+Gracias a Samuel, Jordy y Yaniel: los tres entregaron ayer. Samuel con la máquina de estados, Jordy con el QR y los permisos, Yaniel con el simulacro de restauración. Eso es lo que necesitábamos.

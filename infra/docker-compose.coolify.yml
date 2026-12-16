@@ -1,0 +1,83 @@
+# SIGCE · Despliegue en Coolify (backend + PostgreSQL + S3)
+#
+# Uso: en el repo de despliegue (sigce-deploy) copia este archivo como `docker-compose.yml`
+# en la raíz, con el backend en `./backend/` (el contenido completo de sigce-backend-develop).
+# En Coolify: New Resource -> Docker Compose, y define las variables en la pestaña Environment.
+#
+# - No se publica ningún puerto del host: Coolify enruta por su proxy usando los dominios
+#   que asignes a cada servicio (api -> puerto 4000, s3 -> puerto 8333).
+# - Agrega aquí el servicio `frontend` cuando lo tengas (context: ./frontend).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sigce}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en Coolify}
+      POSTGRES_DB: ${POSTGRES_DB:-sigce}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sigce} -d ${POSTGRES_DB:-sigce}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Almacenamiento S3 (SeaweedFS). Necesita su propio dominio PÚBLICO (S3_PUBLIC_ENDPOINT)
+  # porque el navegador descarga los archivos con enlaces firmados. Acepta cualquier credencial:
+  # no lo dejes abierto a internet con datos reales; usa un S3 externo si guardas algo sensible.
+  s3:
+    image: chrislusf/seaweedfs:latest
+    restart: unless-stopped
+    command: server -s3 -dir=/data -ip.bind=0.0.0.0 -s3.port=8333
+    expose:
+      - "8333"
+    volumes:
+      - s3_data:/data
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      s3:
+        condition: service_started
+    expose:
+      - "4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      API_PREFIX: api/v1
+      # URL del frontend (con https://). Varias, separadas por coma.
+      CORS_ORIGIN: ${CORS_ORIGIN:?define CORS_ORIGIN, p. ej. https://app.tudominio.com}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:?define PUBLIC_APP_URL}
+      PUBLIC_VERIFY_URL: ${PUBLIC_VERIFY_URL:?define PUBLIC_VERIFY_URL}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sigce}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sigce}?schema=public
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?genera uno con openssl rand -hex 32}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?genera uno con openssl rand -hex 32}
+      # Coolify sirve HTTPS: la cookie de sesión debe ser segura.
+      COOKIE_SECURE: "true"
+      S3_ENDPOINT: http://s3:8333
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:?define S3_PUBLIC_ENDPOINT, p. ej. https://archivos.tudominio.com}
+      S3_REGION: us-east-1
+      S3_FORCE_PATH_STYLE: "true"
+      S3_BUCKET: ${S3_BUCKET:-sigce}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-any}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-any}
+      # Primer despliegue: true (crea admin@sigce.uapa.edu.do / Sigce2026! y datos de prueba).
+      # Luego cambia esa clave y déjalo en false.
+      RUN_SEED: ${RUN_SEED:-false}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/v1/ready >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  postgres_data:
+  s3_data:

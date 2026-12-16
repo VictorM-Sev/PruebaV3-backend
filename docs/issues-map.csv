@@ -1,0 +1,63 @@
+ID,numero,url,titulo
+API-01,3,https://github.com/Proyecto-Universitario/sigce-backend/issues/3,[API-01] openapi.yaml v0.1 (endpoints S1-S4)
+ARQ-01,1,https://github.com/Proyecto-Universitario/sigce-backend/issues/1,[ARQ-01] ADR de stack y arquitectura
+DAT-01,8,https://github.com/Proyecto-Universitario/sigce-backend/issues/8,[DAT-01] Decision de datos: export Firebase o plantillas del CAP
+DB-01,2,https://github.com/Proyecto-Universitario/sigce-backend/issues/2,[DB-01] Esquema Prisma v1 con 14 modelos
+DB-02,4,https://github.com/Proyecto-Universitario/sigce-backend/issues/4,[DB-02] Mapeo campo por campo coleccion a tabla
+DOC-01,9,https://github.com/Proyecto-Universitario/sigce-backend/issues/9,[DOC-01] Unificar organigrama deck/informe
+LEC-01,5,https://github.com/Proyecto-Universitario/sigce-backend/issues/5,"[LEC-01] Lectura de dominio, estados y auth actuales"
+LEC-02,6,https://github.com/Proyecto-Universitario/sigce-backend/issues/6,"[LEC-02] Lectura de auth, sesion y RBAC actuales"
+LEC-03,7,https://github.com/Proyecto-Universitario/sigce-backend/issues/7,"[LEC-03] Lectura de PDF, QR, correo y storage actuales"
+CER-01,18,https://github.com/Proyecto-Universitario/sigce-backend/issues/18,[CER-01] CRUD de solicitudes y certificados
+DB-03,13,https://github.com/Proyecto-Universitario/sigce-backend/issues/13,[DB-03] Migraciones de catalogos institucionales
+DB-04,14,https://github.com/Proyecto-Universitario/sigce-backend/issues/14,"[DB-04] Indices y restricciones (folio, verificacion, estados)"
+FE-01,56,https://github.com/Proyecto-Universitario/sigce-backend/issues/56,[FE-01] Inventario de llamadas a la API y contrato de tipos
+STO-01,17,https://github.com/Proyecto-Universitario/sigce-backend/issues/17,[STO-01] Almacenamiento S3/MinIO con URLs firmadas
+SUP-01,55,https://github.com/Proyecto-Universitario/sigce-backend/issues/55,[SUP-01] Supervision y revision de PRs del equipo
+AUTH-01,15,https://github.com/Proyecto-Universitario/sigce-backend/issues/15,"[AUTH-01] Login, refresh y logout (Argon2id, cookie httpOnly)"
+AUTH-02,16,https://github.com/Proyecto-Universitario/sigce-backend/issues/16,[AUTH-02] Migracion de internal_users y userRoles
+AUTH-03,23,https://github.com/Proyecto-Universitario/sigce-backend/issues/23,[AUTH-03] Guards RBAC por endpoint (permissions.ts)
+AUTH-04,24,https://github.com/Proyecto-Universitario/sigce-backend/issues/24,[AUTH-04] Rate limiting y bloqueo por intentos
+CER-02,20,https://github.com/Proyecto-Universitario/sigce-backend/issues/20,[CER-02] Maquina de estados validada por rol
+CER-03,21,https://github.com/Proyecto-Universitario/sigce-backend/issues/21,[CER-03] Auditoria transaccional de cambios de estado
+DB-06,62,https://github.com/Proyecto-Universitario/sigce-backend/issues/62,[DB-06] Tabla Media y campos nuevos del esquema
+FE-02,57,https://github.com/Proyecto-Universitario/sigce-backend/issues/57,[FE-02] Cliente HTTP tipado sobre el contrato
+QA-01,11,https://github.com/Proyecto-Universitario/sigce-backend/issues/11,[QA-01] CI en GitHub Actions + primeras pruebas
+QR-01,25,https://github.com/Proyecto-Universitario/sigce-backend/issues/25,[QR-01] Verificacion publica con token opaco
+AUD-01,32,https://github.com/Proyecto-Universitario/sigce-backend/issues/32,[AUD-01] Auditoria de accesos y cambios de permisos
+AUTH-05,63,https://github.com/Proyecto-Universitario/sigce-backend/issues/63,[AUTH-05] Cambio de contraseña del usuario en sesión
+CER-04,22,https://github.com/Proyecto-Universitario/sigce-backend/issues/22,[CER-04] Contrato unico manual/masivo (hallazgo P0)
+DAT-02,29,https://github.com/Proyecto-Universitario/sigce-backend/issues/29,[DAT-02] Transformadores students/certificates (parte 1)
+FE-03,58,https://github.com/Proyecto-Universitario/sigce-backend/issues/58,[FE-03] Pruebas E2E del flujo del certificado con Playwright
+IMP-01,31,https://github.com/Proyecto-Universitario/sigce-backend/issues/31,[IMP-01] Importacion masiva contra la API nueva
+PDF-01,28,https://github.com/Proyecto-Universitario/sigce-backend/issues/28,[PDF-01] PDF en servidor + hash SHA-256
+BKP-01,38,https://github.com/Proyecto-Universitario/sigce-backend/issues/38,[BKP-01] Respaldos automaticos y runbook
+DAT-02b,37,https://github.com/Proyecto-Universitario/sigce-backend/issues/37,[DAT-02b] Transformadores students/certificates (parte 2)
+FE-04,59,https://github.com/Proyecto-Universitario/sigce-backend/issues/59,[FE-04] Ajustes de integracion y accesibilidad por endpoint nuevo
+FIX-01,41,https://github.com/Proyecto-Universitario/sigce-backend/issues/41,[FIX-01] Correccion de hallazgos criticos y altos
+SEC-01,39,https://github.com/Proyecto-Universitario/sigce-backend/issues/39,[SEC-01] Revision OWASP de la API
+SEC-02,40,https://github.com/Proyecto-Universitario/sigce-backend/issues/40,[SEC-02] Revision de datos personales (Ley 172-13)
+TPL-01,64,https://github.com/Proyecto-Universitario/sigce-backend/issues/64,"[TPL-01] Plantillas: CRUD, estado y duplicado"
+BKP-02,44,https://github.com/Proyecto-Universitario/sigce-backend/issues/44,[BKP-02] Prueba de restauracion verificada
+FE-05,65,https://github.com/Proyecto-Universitario/sigce-backend/issues/65,[FE-05] Conectar usuarios y roles a la API
+FIX-02,42,https://github.com/Proyecto-Universitario/sigce-backend/issues/42,[FIX-02] Correccion de hallazgos de documentos
+INT-01,46,https://github.com/Proyecto-Universitario/sigce-backend/issues/46,[INT-01] Integracion final frontend y API en staging
+MED-01,66,https://github.com/Proyecto-Universitario/sigce-backend/issues/66,"[MED-01] Medios: subir, listar y borrar en S3"
+SGN-01,67,https://github.com/Proyecto-Universitario/sigce-backend/issues/67,[SGN-01] Firmantes: CRUD y estado
+SMK-01,47,https://github.com/Proyecto-Universitario/sigce-backend/issues/47,[SMK-01] Smoke test end-to-end de los 5 flujos
+TPL-02,68,https://github.com/Proyecto-Universitario/sigce-backend/issues/68,[TPL-02] Vista previa de plantilla con datos de ejemplo
+DAT-03,50,https://github.com/Proyecto-Universitario/sigce-backend/issues/50,[DAT-03] Carga definitiva y acta de conciliacion
+DEP-01,51,https://github.com/Proyecto-Universitario/sigce-backend/issues/51,[DEP-01] Despliegue a produccion (4-5 ene)
+DEP-02,52,https://github.com/Proyecto-Universitario/sigce-backend/issues/52,[DEP-02] Plan de reversa ensayado
+DOC-04,53,https://github.com/Proyecto-Universitario/sigce-backend/issues/53,[DOC-04] Acta de entrega y presentacion final
+FE-08,69,https://github.com/Proyecto-Universitario/sigce-backend/issues/69,[FE-08] Conectar reportes y cambio de contraseña
+RPT-01,70,https://github.com/Proyecto-Universitario/sigce-backend/issues/70,[RPT-01] Reportes: resumen y por programa
+USR-01,71,https://github.com/Proyecto-Universitario/sigce-backend/issues/71,[USR-01] Usuarios y roles: CRUD y catálogo
+DOC-02,34,https://github.com/Proyecto-Universitario/sigce-backend/issues/34,[DOC-02] Manual tecnico: endpoints y modelo
+DOC-03,45,https://github.com/Proyecto-Universitario/sigce-backend/issues/45,[DOC-03] Manual de usuario y operacion actualizado
+EML-01,33,https://github.com/Proyecto-Universitario/sigce-backend/issues/33,[EML-01] Correo con cola y reintentos + email_log
+FE-06,72,https://github.com/Proyecto-Universitario/sigce-backend/issues/72,[FE-06] Conectar plantillas a la API
+FE-07,73,https://github.com/Proyecto-Universitario/sigce-backend/issues/73,[FE-07] Conectar firmantes y medios a la API
+PDF-02,36,https://github.com/Proyecto-Universitario/sigce-backend/issues/36,[PDF-02] Snapshot de plantilla y storage key
+SOP-01,49,https://github.com/Proyecto-Universitario/sigce-backend/issues/49,[SOP-01] Soporte a integracion y correcciones finales
+AUTH-07,105,https://github.com/Proyecto-Universitario/sigce-backend/issues/105,[AUTH-07] Entrar con cedula y contrasena

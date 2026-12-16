@@ -1,0 +1,24 @@
+# Nada de esto debe entrar al contexto de build: lo regenera la imagen.
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+.turbo
+.git
+.github
+.idea
+.vscode
+
+# Secretos y datos locales
+**/.env
+**/.env.*
+!**/.env.example
+infra/data
+apps/api/.pgdata
+
+# No hacen falta para compilar la API
+docs
+scripts
+infra
+*.md
+**/*.log

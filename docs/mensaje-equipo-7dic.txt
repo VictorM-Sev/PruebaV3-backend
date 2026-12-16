@@ -1,0 +1,44 @@
+*EQUIPO BACKEND · plan de la semana*
+
+Estado hoy: *263 de 593 horas entregadas (44 %)*. Nada atrasado.
+
+*Lo que ya está funcionando en develop*
+· Certificados: se crean, se listan y se editan, con folio unico y registro de cada cambio. (Samuel)
+· Auditoria: cada acceso, cambio de usuario y cambio de plantilla queda registrado con IP. (Oliver)
+· Login y permisos en toda la API
+· Plantillas, firmantes, usuarios y roles, archivos y reportes funcionando
+
+Samuel y Oliver: lo suyo ya esta integrado y probado. 96 pruebas automaticas en verde.
+
+*Esta semana · 7 al 11 de diciembre*
+
+SAMUEL
+· CER-02 maquina de estados · 7 al 9
+· AUTH-04 limite de intentos · 9
+· CER-03 auditoria de cambios · 10 al 11
+
+JORDY
+· QR-01 verificacion publica con QR · 7 al 9
+· AUTH-03 permisos por endpoint · 10 al 11
+
+OLIVER
+· FE-02 cliente tipado sobre el contrato · 7 al 9
+
+YANIEL
+· AUTH-02 migracion de usuarios · 7 al 8
+
+GARVING
+· QA-01 pipeline de pruebas · 7 al 8
+· DB-02 mapeo campo a campo · 9 al 11
+
+*Reglas para que no se trabe*
+· Una rama por ticket, con el nombre del ticket: cer-02-maquina-estados
+· PR de menos de 400 lineas, con su prueba incluida
+· Si el cambio toca el contrato de la API, se avisa antes
+· El viernes se integra lo que este en verde. Lo que no llegue, se anota y pasa a la semana siguiente, sin drama
+
+*Dos cosas pendientes*
+· YANIEL: acepta la invitacion (github.com/orgs/Proyecto-Universitario/invitation). Sin eso no puedes subir nada.
+· JORDY: dime si algo te esta trabando. Esta semana llevas dos tickets criticos: la verificacion por QR es lo que hace util el certificado.
+
+Vamos bien. Lo que falta es sostener el ritmo.

@@ -1,0 +1,35 @@
+*AVANCE BACKEND · 2 de diciembre*
+
+*Entrega:* 7 de enero
+*Avance:* 229 de 593 horas (39%)
+*Cerradas:* 33 tareas · ninguna vencida
+*Pruebas:* 73 automaticas en verde
+
+*Que quedo funcionando*
+· Base de datos con las reglas del certificado (un solo certificado vivo por persona y curso, revocacion con motivo, folio unico)
+· Login y permisos en toda la API
+· Plantillas, firmantes, usuarios y roles, reportes y archivos
+· Contrato de la API: 25 rutas
+
+*Corregido hoy*
+· 3 modulos estaban abiertos sin login (plantillas, firmantes y archivos)
+· Respondia 403 donde debia ser 401
+· El refresco de sesion fallaba a los 15 minutos
+
+*Tareas de otros que asumi*
+16 en total:
+· Yaniel: 8 (firmantes, autenticacion, indices, catalogos, transformadores)
+· Jordy: 5 (plantillas, reportes, almacenamiento)
+· Samuel: 3 (usuarios, medios, lectura de dominio)
+
+*Sin aceptar la invitacion*
+· Yaniel (@Yanmers)
+
+*Sin ninguna entrega*
+· Samuel: 0 commits, 0 PR
+· Jordy: 0 commits, 0 PR
+· Yaniel: 0 commits, 0 PR
+· Oliver: 1 PR entregado y aprobado
+
+*Siguiente*
+Certificados, maquina de estados, verificacion por QR y PDF en el servidor.

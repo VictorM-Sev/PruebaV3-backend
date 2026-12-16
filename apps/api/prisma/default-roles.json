@@ -1,0 +1,54 @@
+[
+  {
+    "code": "ADMINISTRATOR",
+    "name": "Administrador",
+    "description": "Administra usuarios, roles, catálogos y ajustes de la institución.",
+    "permissions": [
+      "view.dashboard", "view.certificates", "view.certificate-creation", "view.qr-validation", "view.certificate-statuses",
+      "view.signatures", "view.participants", "view.templates", "view.reports", "view.programs",
+      "view.data-integrity", "view.campuses", "view.areas", "view.certificate-types", "view.users",
+      "view.roles", "view.signers", "view.institution", "users.read", "users.write",
+      "roles.read", "roles.write", "certificates.read", "certificates.write", "reports.read", "templates.read",
+      "templates.write", "signers.read", "signers.write", "media.read", "media.write", "institution.read",
+      "institution.write"
+    ]
+  },
+  {
+    "code": "COORDINATOR",
+    "name": "Coordinador",
+    "description": "Gestiona certificados, participantes, programas y plantillas.",
+    "permissions": [
+      "view.dashboard", "view.certificates", "view.certificate-creation", "view.qr-validation", "view.certificate-statuses",
+      "view.participants", "view.templates", "view.reports", "view.programs", "users.read",
+      "users.write", "roles.read", "certificates.read", "certificates.write", "reports.read",
+      "templates.read", "templates.write", "signers.read", "media.read", "media.write"
+    ]
+  },
+  {
+    "code": "VERIFIER",
+    "name": "Verificador",
+    "description": "Revisa los certificados y consulta los participantes.",
+    "permissions": [
+      "view.dashboard", "view.certificates", "view.certificate-creation", "view.qr-validation", "view.participants",
+      "certificates.read", "reports.read"
+    ]
+  },
+  {
+    "code": "SIGNER",
+    "name": "Firmante",
+    "description": "Consulta certificados y gestiona las solicitudes de firma.",
+    "permissions": [
+      "view.dashboard", "view.certificates", "view.certificate-creation", "view.qr-validation", "view.signatures",
+      "certificates.read", "certificates.sign", "signers.read", "signers.write", "media.read",
+      "media.write"
+    ]
+  },
+  {
+    "code": "PARTICIPANT",
+    "name": "Participante",
+    "description": "Consulta y descarga sus propios certificados.",
+    "permissions": [
+      "view.portal"
+    ]
+  }
+]

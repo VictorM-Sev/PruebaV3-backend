@@ -1,0 +1,117 @@
+name: sigce
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sigce}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sigce}
+      POSTGRES_DB: ${POSTGRES_DB:-sigce}
+    # Sin `ports`: la API llega a la base por la red interna de Docker. Para abrirla desde
+    # tu PC (DBeaver, psql) descomenta y usa un puerto libre (en Windows 5432 suele estar reservado):
+    # ports:
+    #   - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sigce} -d ${POSTGRES_DB:-sigce}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # MinIO retiró sus imágenes públicas de Docker Hub y quay.io (401/denied).
+  # Se usa SeaweedFS, compatible con S3 y con imagen pública.
+  s3:
+    image: chrislusf/seaweedfs:latest
+    restart: unless-stopped
+    command: server -s3 -dir=/data -ip.bind=0.0.0.0 -s3.port=8333
+    ports:
+      - "${S3_PORT:-8333}:8333"
+    volumes:
+      - s3_data:/data
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      s3:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      API_PREFIX: api/v1
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:3000}
+      PUBLIC_VERIFY_URL: ${PUBLIC_VERIFY_URL:-http://localhost:3000/verify}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sigce}:${POSTGRES_PASSWORD:-sigce}@postgres:5432/${POSTGRES_DB:-sigce}?schema=public
+      # Sesión. Los valores por defecto son SOLO para probar: cámbialos en .env
+      # (openssl rand -hex 32). El arranque avisa si siguen siendo los de ejemplo.
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-cambia-este-secreto-de-acceso-0000000000000001}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-cambia-este-secreto-de-refresco-000000000000002}
+      # false mientras se pruebe por http://localhost; true detrás de HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      S3_ENDPOINT: http://s3:8333
+      # Dirección con la que el NAVEGADOR descarga los archivos (enlaces firmados).
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:8333}
+      S3_REGION: us-east-1
+      S3_FORCE_PATH_STYLE: "true"
+      S3_BUCKET: ${S3_BUCKET:-sigce}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-any}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-any}
+      # true = crea usuarios y certificados de prueba (admin@sigce.uapa.edu.do / Sigce2026!).
+      # Ponlo en false en un servidor real.
+      RUN_SEED: ${RUN_SEED:-true}
+    ports:
+      - "${API_PORT:-4000}:4000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/v1/ready >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  # Respaldo diario hacia un S3 externo. Ver infra/runbook-restauracion.md
+  backup:
+    profiles: ["backup"]
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    command: ["node", "dist/src/backup/cli.js", "schedule"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sigce}:${POSTGRES_PASSWORD:-sigce}@postgres:5432/${POSTGRES_DB:-sigce}?schema=public
+      # Para usar psql y pg_restore a mano desde este contenedor.
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-sigce}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-sigce}
+      BACKUP_S3_ENDPOINT: ${BACKUP_S3_ENDPOINT:-}
+      BACKUP_S3_REGION: ${BACKUP_S3_REGION:-us-east-1}
+      BACKUP_S3_BUCKET: ${BACKUP_S3_BUCKET:-}
+      BACKUP_S3_ACCESS_KEY: ${BACKUP_S3_ACCESS_KEY:-}
+      BACKUP_S3_SECRET_KEY: ${BACKUP_S3_SECRET_KEY:-}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+      BACKUP_HOUR_UTC: ${BACKUP_HOUR_UTC:-6}
+    healthcheck:
+      test: ["CMD", "node", "dist/src/backup/cli.js", "check"]
+      interval: 1h
+      timeout: 30s
+      start_period: 10m
+
+volumes:
+  postgres_data:
+  s3_data:

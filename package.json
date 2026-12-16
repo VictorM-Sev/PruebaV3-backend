@@ -1,0 +1,34 @@
+{
+  "name": "sigce-platform",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "verificar": "bash scripts/verificar.sh",
+    "db:generate": "pnpm --filter @sigce/api prisma:generate",
+    "db:migrate": "pnpm --filter @sigce/api prisma:migrate",
+    "db:studio": "pnpm --filter @sigce/api prisma:studio",
+    "db:reset": "pnpm --filter @sigce/api prisma:reset",
+    "docker:up": "docker compose -f infra/docker-compose.yml up -d --build",
+    "docker:down": "docker compose -f infra/docker-compose.yml down",
+    "docker:logs": "docker compose -f infra/docker-compose.yml logs -f api"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "argon2",
+      "prisma",
+      "esbuild"
+    ]
+  }
+}

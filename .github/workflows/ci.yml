@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: sigce
+          POSTGRES_PASSWORD: sigce
+          POSTGRES_DB: sigce_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U sigce"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://sigce:sigce@localhost:5432/sigce_test?schema=public
+      # Credenciales del servicio Postgres, declaradas una sola vez para el job.
+      # Base aparte (misma instancia) para probar las migraciones sin chocar con el `db push`.
+      DATABASE_URL_MIGRACIONES: postgresql://sigce:sigce@localhost:5432/sigce_migraciones?schema=public
+      PGHOST: localhost
+      PGUSER: sigce
+      PGPASSWORD: sigce
+      JWT_ACCESS_SECRET: test_secret_para_ci_de_al_menos_32_chars_01
+      JWT_REFRESH_SECRET: test_secret_para_ci_de_al_menos_32_chars_02
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        # Sin `version`: toma pnpm@12.15.0 de `packageManager` en package.json.
+        # Declararlo tambien aqui hace que el action falle con
+        # "Multiple versions of pnpm specified" antes de instalar nada.
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Generar cliente Prisma
+        run: pnpm --filter @sigce/api prisma:generate
+
+      - name: Migraciones desde cero
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_MIGRACIONES }}
+        run: |
+          psql -d sigce_test -tAc "SELECT 1 FROM pg_database WHERE datname='sigce_migraciones'" | grep -q 1 \
+            || psql -d sigce_test -c 'CREATE DATABASE sigce_migraciones'
+          pnpm --filter @sigce/api exec prisma migrate deploy
+
+      - name: Las migraciones coinciden con el esquema
+        run: pnpm --filter @sigce/api exec prisma migrate diff --from-url "$DATABASE_URL_MIGRACIONES" --to-schema-datamodel prisma/schema.prisma --exit-code
+
+      - name: Aplicar esquema a la base de pruebas
+        run: pnpm --filter @sigce/api exec prisma db push --skip-generate
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Pruebas
+        run: pnpm test
